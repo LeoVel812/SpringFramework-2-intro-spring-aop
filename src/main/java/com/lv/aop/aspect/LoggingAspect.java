@@ -1,6 +1,7 @@
 package com.lv.aop.aspect;
 
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.slf4j.Logger;
@@ -18,13 +19,20 @@ public class LoggingAspect {
 //    @Before("execution(* com.lv.aop.business.*.*(..))")
 //    @Before("execution(* com.lv.aop.data.*.*(..))")
     @Before("execution(* com.lv.aop.*.*.*(..))")
-    public void logMethodCall(JoinPoint joinPoint) {
+    public void logMethodCallBeforeExecution(JoinPoint joinPoint) {
         // Advice: code to execute
         log.info("Before Aspect - Method called: {}", joinPoint);
-        log.info("Before Aspect - Method args: {}", joinPoint.getArgs());
+//        log.info("Before Aspect - Method args: {}", joinPoint.getArgs());
     }
     // Aspect: Advice + Pointcut
     // Weaver: Framework that implements the aspect, AspectJ or Spring AOP
     // Join Point: when pointcut condition is true, the advice is executed
     // A specific execution instance of advice is called a JoinPoint
+
+    @After("execution(* com.lv.aop.*.*.*(..))")
+    public void logMethodCallAfterExecution(JoinPoint joinPoint) {
+        // Advice: code to execute
+        log.info("After Aspect - Method called: {}", joinPoint);
+//        log.info("After Aspect - Method args: {}", joinPoint.getArgs());
+    }
 }
