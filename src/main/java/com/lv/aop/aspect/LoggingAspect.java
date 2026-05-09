@@ -1,9 +1,7 @@
 package com.lv.aop.aspect;
 
 import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.annotation.After;
-import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Configuration;
@@ -33,6 +31,13 @@ public class LoggingAspect {
     public void logMethodCallAfterExecution(JoinPoint joinPoint) {
         // Advice: code to execute
         log.info("After Aspect - Method called: {}", joinPoint);
-//        log.info("After Aspect - Method args: {}", joinPoint.getArgs());
     }
+
+    @AfterThrowing(pointcut = "execution(* com.lv.aop.*.*.*(..))",
+            throwing = "exception")
+    public void logMethodCallAfterException(JoinPoint joinPoint, Exception exception) {
+        // Advice: code to execute
+        log.info("AfterThrowing Aspect - Method called: {}, has thrown an exception: {}", joinPoint, exception);
+    }
+
 }

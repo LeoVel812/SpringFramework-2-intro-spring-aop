@@ -23,6 +23,10 @@ public class IntroSpringAopApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        log.info("value returned: {}", businessService1.calculateMax());
+        try {
+            log.info("value returned: {}", businessService1.calculateMax());
+        } catch (Exception e) {
+            log.info("An exception was thrown!, message: {}", e.getLocalizedMessage());
+        }
     }
 }
