@@ -12,7 +12,9 @@ import org.springframework.context.annotation.Configuration;
 public class PerformanceTrackingAspect {
     private static final Logger log = LoggerFactory.getLogger(PerformanceTrackingAspect.class);
 
-    @Around("com.lv.aop.aspect.CommonPintcutConfig.businessPackageConfig()")
+//    @Around("com.lv.aop.aspect.CommonPointcutConfig.businessPackageConfig()")
+    // Only track @TrackTime annotated methods
+    @Around("com.lv.aop.aspect.CommonPointcutConfig.trackTimeAnnotation()")
     public Object findExecutionTime(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
         // Start a timer
         long startNanos = System.nanoTime();

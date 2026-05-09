@@ -1,5 +1,6 @@
 package com.lv.aop.business;
 
+import com.lv.aop.annotation.TrackTime;
 import com.lv.aop.data.DataService1;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +15,7 @@ public class BusinessService1 {
         this.dataService1 = dataService1;
     }
 
+    @TrackTime
     public int calculateMax() {
         int[] data = dataService1.retrieveData();
 //        throw new RuntimeException("Something went wrong!");

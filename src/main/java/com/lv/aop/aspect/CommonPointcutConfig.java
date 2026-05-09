@@ -2,7 +2,7 @@ package com.lv.aop.aspect;
 
 import org.aspectj.lang.annotation.Pointcut;
 
-public class CommonPintcutConfig {
+public class CommonPointcutConfig {
     @Pointcut("execution(* com.lv.aop.*.*.*(..))")
     public void businessAndDataPackageConfig() {
     }
@@ -17,5 +17,9 @@ public class CommonPintcutConfig {
 
     @Pointcut("bean(*Service*)")
     public void packageConfigUsingBean() {
+    }
+
+    @Pointcut("@annotation(com.lv.aop.annotation.TrackTime)")
+    public void trackTimeAnnotation() {
     }
 }
