@@ -40,4 +40,10 @@ public class LoggingAspect {
         log.info("AfterThrowing Aspect - Method called: {}, has thrown an exception: {}", joinPoint, exception);
     }
 
+    @AfterReturning(pointcut = "execution(* com.lv.aop.*.*.*(..))",
+            returning = "result")
+    public void logMethodCallAfterSuccessfulExecution(JoinPoint joinPoint, Object result) {
+        // Advice: code to execute
+        log.info("AfterReturning Aspect - Method called: {}, result: {}", joinPoint, result);
+    }
 }
